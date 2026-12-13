@@ -1,0 +1,889 @@
+{
+  "tool": {
+    "name": "soforensic",
+    "version": "1.0.0",
+    "mode": "static",
+    "generated": "2026-12-13 17:58:25"
+  },
+  "file": {
+    "name": "libevil-armv7.so",
+    "path": "tests/samples/libevil-armv7.so",
+    "size": 1556,
+    "hashes": {
+      "md5": "0aa8f9757e5d93d3548611096af163be",
+      "sha1": "3ce601488f6bdd8ca02ef7130c35da4803bb1d71",
+      "sha256": "b624ec4889a8b376baaa34e77f549b5f125fd107847aa0469ef2005cc54e194f",
+      "size": 1556
+    },
+    "mtime": "2026-12-13 17:58:22",
+    "mode": "0o600"
+  },
+  "format": {
+    "valid": true,
+    "elf_class": "ELF32",
+    "bits": 32,
+    "endian": "little",
+    "osabi": 0,
+    "abi_version": 0,
+    "machine": "ARM",
+    "machine_id": 40,
+    "arch": "ARM",
+    "type": "DYN",
+    "entry": 0,
+    "flags": 83887104,
+    "section_count": 9,
+    "segment_count": 3,
+    "has_section_headers": true,
+    "has_program_headers": true
+  },
+  "android": {
+    "abi": "armeabi-v7a (hard-float)",
+    "api_level": null,
+    "soname": "libevil.so",
+    "needed": [
+      "libc.so",
+      "liblog.so",
+      "libdl.so",
+      "libfrida-gadget.so"
+    ],
+    "rpath": [
+      "/data/local/tmp"
+    ],
+    "build_id": "",
+    "arm_attributes": {
+      "vendor": "aeabi",
+      "cpu_name": "ARM v7",
+      "cpu_arch": "ARMv7",
+      "cpu_arch_profile": "A",
+      "arm_isa_use": "ARM",
+      "thumb_isa_use": "Thumb-2",
+      "fp_arch": "VFPv3"
+    },
+    "comment": "",
+    "toolchain": "",
+    "eabi_version": 5,
+    "hard_float": true,
+    "thumb": false
+  },
+  "hardening": {
+    "pie": "n/a (shared object)",
+    "relro": "none",
+    "bind_now": false,
+    "nx": "no",
+    "stack_canary": false,
+    "fortify_source": false,
+    "rwx_segments": 1,
+    "text_relocations": true,
+    "rpath": [
+      "/data/local/tmp"
+    ],
+    "symbolic": false,
+    "static_tls": false,
+    "init_array": false,
+    "stripped": true,
+    "debug_sections": []
+  },
+  "sections": [
+    {
+      "index": 1,
+      "name": ".dynstr",
+      "type": "STRTAB",
+      "flags": "A",
+      "addr": 4244,
+      "offset": 148,
+      "size": 218,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 4.5624,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 2,
+      "name": ".dynsym",
+      "type": "DYNSYM",
+      "flags": "A",
+      "addr": 4464,
+      "offset": 368,
+      "size": 208,
+      "entsize": 16,
+      "link": 1,
+      "info": 1,
+      "entropy": 1.217,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 3,
+      "name": ".hash",
+      "type": "HASH",
+      "flags": "A",
+      "addr": 4672,
+      "offset": 576,
+      "size": 64,
+      "entsize": 4,
+      "link": 2,
+      "info": 0,
+      "entropy": 1.5595,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 4,
+      "name": ".dynamic",
+      "type": "DYNAMIC",
+      "flags": "AW",
+      "addr": 4736,
+      "offset": 640,
+      "size": 104,
+      "entsize": 8,
+      "link": 1,
+      "info": 0,
+      "entropy": 1.8902,
+      "alloc": true,
+      "write": true,
+      "exec": false
+    },
+    {
+      "index": 5,
+      "name": ".text",
+      "type": "PROGBITS",
+      "flags": "AX",
+      "addr": 4840,
+      "offset": 744,
+      "size": 96,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 3.2516,
+      "alloc": true,
+      "write": false,
+      "exec": true
+    },
+    {
+      "index": 6,
+      "name": ".rodata",
+      "type": "PROGBITS",
+      "flags": "A",
+      "addr": 4936,
+      "offset": 840,
+      "size": 250,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 5.1803,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 7,
+      "name": ".ARM.attributes",
+      "type": "ARM_ATTRIBUTES",
+      "flags": "-",
+      "addr": 0,
+      "offset": 1090,
+      "size": 34,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 4.0653,
+      "alloc": false,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 8,
+      "name": ".shstrtab",
+      "type": "STRTAB",
+      "flags": "-",
+      "addr": 0,
+      "offset": 1124,
+      "size": 72,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 3.9739,
+      "alloc": false,
+      "write": false,
+      "exec": false
+    }
+  ],
+  "segments": [
+    {
+      "index": 0,
+      "type": "LOAD",
+      "flags": "RWX",
+      "offset": 0,
+      "vaddr": 4096,
+      "filesz": 1196,
+      "memsz": 1196,
+      "align": 4096,
+      "exec": true,
+      "write": true
+    },
+    {
+      "index": 1,
+      "type": "DYNAMIC",
+      "flags": "RW ",
+      "offset": 640,
+      "vaddr": 4736,
+      "filesz": 104,
+      "memsz": 104,
+      "align": 4,
+      "exec": false,
+      "write": true
+    },
+    {
+      "index": 2,
+      "type": "GNU_STACK",
+      "flags": "RWX",
+      "offset": 0,
+      "vaddr": 0,
+      "filesz": 0,
+      "memsz": 0,
+      "align": 16,
+      "exec": true,
+      "write": true
+    }
+  ],
+  "symbols": {
+    "imphash": "178aed6b7a8dfd60cea89783544d8b75",
+    "exphash": "400cf896ff5af860a56374ab22f90135",
+    "largest_functions": [
+      {
+        "name": "JNI_OnLoad",
+        "size": 16
+      },
+      {
+        "name": "Java_com_evil_Main_doThing",
+        "size": 16
+      },
+      {
+        "name": "Java_com_evil_Main_getToken",
+        "size": 16
+      }
+    ],
+    "exported_count": 3,
+    "imported_count": 9,
+    "has_symtab": false,
+    "exported": [
+      {
+        "name": "JNI_OnLoad",
+        "value": 5120,
+        "size": 16,
+        "type": "FUNC"
+      },
+      {
+        "name": "Java_com_evil_Main_doThing",
+        "value": 5136,
+        "size": 16,
+        "type": "FUNC"
+      },
+      {
+        "name": "Java_com_evil_Main_getToken",
+        "value": 5152,
+        "size": 16,
+        "type": "FUNC"
+      }
+    ],
+    "jni_exports": [
+      "Java_com_evil_Main_doThing",
+      "Java_com_evil_Main_getToken"
+    ],
+    "jni_entry_points": [
+      "JNI_OnLoad"
+    ],
+    "obfuscated_export_count": 0,
+    "obfuscated_exports_sample": [],
+    "imports_by_library": {
+      "<unversioned>": [
+        "__system_property_get",
+        "connect",
+        "dlopen",
+        "dlsym",
+        "fork",
+        "mprotect",
+        "ptrace",
+        "socket",
+        "system"
+      ]
+    },
+    "api_categories": {
+      "process_exec": [
+        "system",
+        "fork"
+      ],
+      "anti_debug": [
+        "ptrace"
+      ],
+      "dynamic_loading": [
+        "dlopen",
+        "dlsym"
+      ],
+      "memory_protection": [
+        "mprotect"
+      ],
+      "network": [
+        "connect",
+        "socket"
+      ],
+      "identity_env": [
+        "__system_property_get"
+      ]
+    },
+    "api_rules": [
+      {
+        "category": "process_exec",
+        "severity": "high",
+        "label": "Shell command execution",
+        "symbols": [
+          "system"
+        ],
+        "count": 1
+      },
+      {
+        "category": "anti_debug",
+        "severity": "high",
+        "label": "ptrace (debugging / injection)",
+        "symbols": [
+          "ptrace"
+        ],
+        "count": 1
+      },
+      {
+        "category": "dynamic_loading",
+        "severity": "high",
+        "label": "Runtime library loading",
+        "symbols": [
+          "dlopen"
+        ],
+        "count": 1
+      },
+      {
+        "category": "memory_protection",
+        "severity": "high",
+        "label": "Changes memory protection (RWX / unpacking)",
+        "symbols": [
+          "mprotect"
+        ],
+        "count": 1
+      },
+      {
+        "category": "process_exec",
+        "severity": "medium",
+        "label": "Forks a child process",
+        "symbols": [
+          "fork"
+        ],
+        "count": 1
+      },
+      {
+        "category": "dynamic_loading",
+        "severity": "medium",
+        "label": "Runtime symbol resolution",
+        "symbols": [
+          "dlsym"
+        ],
+        "count": 1
+      },
+      {
+        "category": "network",
+        "severity": "medium",
+        "label": "Raw socket I/O",
+        "symbols": [
+          "connect",
+          "socket"
+        ],
+        "count": 2
+      },
+      {
+        "category": "identity_env",
+        "severity": "medium",
+        "label": "Reads Android properties",
+        "symbols": [
+          "__system_property_get"
+        ],
+        "count": 1
+      }
+    ]
+  },
+  "relocations": {
+    "total": 0,
+    "by_type": {},
+    "text_relocations": 0,
+    "plt_relocations": 0
+  },
+  "strings": {
+    "count": 42,
+    "printable_ratio": 0.3715,
+    "entropy": 4.0671,
+    "iocs": {
+      "urls": [
+        {
+          "value": "http://c2.evil-example.com/gate.php",
+          "offset": 840
+        },
+        {
+          "value": "https://10.13.37.5:8443/api/beacon",
+          "offset": 876
+        }
+      ],
+      "domains": [
+        {
+          "value": "c2.evil-example.com",
+          "offset": 840
+        }
+      ],
+      "ipv4": [
+        {
+          "value": "10.13.37.5",
+          "offset": 876
+        }
+      ],
+      "emails": [],
+      "unix_paths": [
+        {
+          "value": "/data/local/tmp",
+          "offset": 350
+        },
+        {
+          "value": "/system/bin/su",
+          "offset": 922
+        },
+        {
+          "value": "/proc/self/maps",
+          "offset": 937
+        },
+        {
+          "value": "/proc/self/status",
+          "offset": 953
+        },
+        {
+          "value": "/data/local/tmp/payload",
+          "offset": 971
+        }
+      ],
+      "windows_paths": [],
+      "btc_addresses": [],
+      "eth_addresses": [],
+      "user_agents": [],
+      "base64_blobs": [],
+      "hex_blobs": [],
+      "high_entropy_strings": []
+    },
+    "keyword_hits": [
+      {
+        "keyword": "PRIVATE KEY",
+        "category": "crypto",
+        "severity": "critical",
+        "label": "Embedded private key",
+        "count": 1,
+        "examples": [
+          "-----BEGIN RSA PRIVATE KEY-----"
+        ]
+      },
+      {
+        "keyword": "frida",
+        "category": "hook_framework",
+        "severity": "critical",
+        "label": "Frida instrumentation",
+        "count": 1,
+        "examples": [
+          "frida"
+        ]
+      },
+      {
+        "keyword": "UPX!",
+        "category": "packer",
+        "severity": "critical",
+        "label": "UPX magic",
+        "count": 1,
+        "examples": [
+          "UPX!"
+        ]
+      },
+      {
+        "keyword": "ptrace",
+        "category": "anti_debug",
+        "severity": "high",
+        "label": "ptrace (anti-debug)",
+        "count": 2,
+        "examples": [
+          "ptrace"
+        ]
+      },
+      {
+        "keyword": "gadget",
+        "category": "hook_framework",
+        "severity": "high",
+        "label": "Frida gadget / library injection",
+        "count": 1,
+        "examples": [
+          "libfrida-gadget.so"
+        ]
+      },
+      {
+        "keyword": "/system/bin/su",
+        "category": "root_check",
+        "severity": "high",
+        "label": "Path to su binary",
+        "count": 1,
+        "examples": [
+          "/system/bin/su"
+        ]
+      },
+      {
+        "keyword": "/proc/self/maps",
+        "category": "anti_debug",
+        "severity": "high",
+        "label": "Reads own memory map",
+        "count": 1,
+        "examples": [
+          "/proc/self/maps"
+        ]
+      },
+      {
+        "keyword": "SmsManager",
+        "category": "sms",
+        "severity": "high",
+        "label": "SMS capability",
+        "count": 1,
+        "examples": [
+          "SmsManager"
+        ]
+      },
+      {
+        "keyword": "libjiagu",
+        "category": "packer",
+        "severity": "high",
+        "label": "360 Jiagu packer",
+        "count": 1,
+        "examples": [
+          "libjiagu.so"
+        ]
+      },
+      {
+        "keyword": "upx",
+        "category": "packer",
+        "severity": "high",
+        "label": "UPX packer",
+        "count": 1,
+        "examples": [
+          "UPX!"
+        ]
+      },
+      {
+        "keyword": "/proc/self/status",
+        "category": "anti_debug",
+        "severity": "medium",
+        "label": "Reads own process status",
+        "count": 1,
+        "examples": [
+          "/proc/self/status"
+        ]
+      },
+      {
+        "keyword": "chmod",
+        "category": "exec",
+        "severity": "medium",
+        "label": "Permission change",
+        "count": 1,
+        "examples": [
+          "chmod 777 /data/local/tmp/payload"
+        ]
+      },
+      {
+        "keyword": "getDeviceId",
+        "category": "telephony",
+        "severity": "medium",
+        "label": "IMEI access",
+        "count": 1,
+        "examples": [
+          "getDeviceId"
+        ]
+      }
+    ],
+    "sample": [
+      "dlopen",
+      "dlsym",
+      "ptrace",
+      "system",
+      "socket",
+      "connect",
+      "__system_property_get",
+      "mprotect",
+      "fork",
+      "JNI_OnLoad",
+      "Java_com_evil_Main_doThing",
+      "Java_com_evil_Main_getToken",
+      "libc.so",
+      "liblog.so",
+      "libdl.so",
+      "libfrida-gadget.so",
+      "libevil.so",
+      "/data/local/tmp",
+      "http://c2.evil-example.com/gate.php",
+      "https://10.13.37.5:8443/api/beacon",
+      "10.13.37.5",
+      "/system/bin/su",
+      "/proc/self/maps",
+      "/proc/self/status",
+      "chmod 777 /data/local/tmp/payload",
+      "-----BEGIN RSA PRIVATE KEY-----",
+      "frida",
+      "ptrace",
+      "getDeviceId",
+      "SmsManager",
+      "libjiagu.so",
+      "UPX!",
+      "aeabi",
+      "ARM v7",
+      ".dynstr",
+      ".dynsym",
+      ".hash",
+      ".dynamic",
+      ".text",
+      ".rodata"
+    ]
+  },
+  "anomalies": [],
+  "findings": [
+    {
+      "id": "RWX_SEGMENT",
+      "title": "Writable+executable memory segment",
+      "severity": "critical",
+      "detail": "1 PT_LOAD segment(s) are mapped RWX; typical of unpackers / self-modifying code.",
+      "evidence": []
+    },
+    {
+      "id": "EXEC_STACK",
+      "title": "Executable stack",
+      "severity": "critical",
+      "detail": "PT_GNU_STACK requests an executable stack (code execution risk).",
+      "evidence": []
+    },
+    {
+      "id": "SUSPICIOUS_NEEDED",
+      "title": "Suspicious dependency: libfrida-gadget.so",
+      "severity": "critical",
+      "detail": "Frida gadget library linked",
+      "evidence": []
+    },
+    {
+      "id": "STRINGS_CRYPTO",
+      "title": "High-risk strings: Embedded private key",
+      "severity": "critical",
+      "detail": "Embedded private key (PRIVATE KEY)",
+      "evidence": [
+        "PRIVATE KEY ×1"
+      ]
+    },
+    {
+      "id": "STRINGS_HOOK_FRAMEWORK",
+      "title": "Instrumentation / hooking framework referenced",
+      "severity": "critical",
+      "detail": "Frida instrumentation (frida); Frida gadget / library injection (gadget)",
+      "evidence": [
+        "frida ×1",
+        "gadget ×1"
+      ]
+    },
+    {
+      "id": "STRINGS_PACKER",
+      "title": "High-risk strings: UPX magic, 360 Jiagu packer",
+      "severity": "critical",
+      "detail": "UPX magic (UPX!); 360 Jiagu packer (libjiagu); UPX packer (upx)",
+      "evidence": [
+        "UPX! ×1",
+        "libjiagu ×1",
+        "upx ×1"
+      ]
+    },
+    {
+      "id": "TEXTREL",
+      "title": "Text relocations present",
+      "severity": "high",
+      "detail": "DT_TEXTREL set: relocations patch executable code at load time.",
+      "evidence": []
+    },
+    {
+      "id": "STRINGS_ANTI_DEBUG",
+      "title": "High-risk strings: ptrace (anti-debug), Reads own memory map",
+      "severity": "high",
+      "detail": "ptrace (anti-debug) (ptrace); Reads own memory map (/proc/self/maps); Reads own process status (/proc/self/status)",
+      "evidence": [
+        "ptrace ×2",
+        "/proc/self/maps ×1",
+        "/proc/self/status ×1"
+      ]
+    },
+    {
+      "id": "STRINGS_ROOT_CHECK",
+      "title": "High-risk strings: Path to su binary",
+      "severity": "high",
+      "detail": "Path to su binary (/system/bin/su)",
+      "evidence": [
+        "/system/bin/su ×1"
+      ]
+    },
+    {
+      "id": "STRINGS_SMS",
+      "title": "SMS capability referenced",
+      "severity": "high",
+      "detail": "SMS capability (SmsManager)",
+      "evidence": [
+        "SmsManager ×1"
+      ]
+    },
+    {
+      "id": "STRINGS_EXEC",
+      "title": "Shell / process execution strings",
+      "severity": "high",
+      "detail": "Permission change (chmod)",
+      "evidence": [
+        "chmod ×1"
+      ]
+    },
+    {
+      "id": "API_PROCESS_EXEC",
+      "title": "Process/shell execution APIs",
+      "severity": "high",
+      "detail": "system, fork",
+      "evidence": [
+        "system",
+        "fork"
+      ]
+    },
+    {
+      "id": "API_ANTI_DEBUG",
+      "title": "Anti-debug APIs",
+      "severity": "high",
+      "detail": "ptrace",
+      "evidence": [
+        "ptrace"
+      ]
+    },
+    {
+      "id": "RPATH",
+      "title": "RPATH/RUNPATH set",
+      "severity": "medium",
+      "detail": "Library search path is overridden: /data/local/tmp",
+      "evidence": []
+    },
+    {
+      "id": "STRINGS_TELEPHONY",
+      "title": "High-risk strings: IMEI access",
+      "severity": "medium",
+      "detail": "IMEI access (getDeviceId)",
+      "evidence": [
+        "getDeviceId ×1"
+      ]
+    },
+    {
+      "id": "NETWORK_URLS",
+      "title": "Embedded URLs",
+      "severity": "medium",
+      "detail": "2 URL(s) found.",
+      "evidence": [
+        "http://c2.evil-example.com/gate.php",
+        "https://10.13.37.5:8443/api/beacon"
+      ]
+    },
+    {
+      "id": "NETWORK_IPS",
+      "title": "Hardcoded IPv4 addresses",
+      "severity": "medium",
+      "detail": "1 address(es) found.",
+      "evidence": [
+        "10.13.37.5"
+      ]
+    },
+    {
+      "id": "API_DYNAMIC_LOADING",
+      "title": "Runtime code loading (dlopen/dlsym)",
+      "severity": "medium",
+      "detail": "dlopen, dlsym",
+      "evidence": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "id": "API_MEMORY_PROTECTION",
+      "title": "Memory protection changes (mprotect/memfd)",
+      "severity": "medium",
+      "detail": "mprotect",
+      "evidence": [
+        "mprotect"
+      ]
+    },
+    {
+      "id": "API_NETWORK",
+      "title": "Network APIs",
+      "severity": "medium",
+      "detail": "connect, socket",
+      "evidence": [
+        "connect",
+        "socket"
+      ]
+    },
+    {
+      "id": "NO_RELRO",
+      "title": "No RELRO",
+      "severity": "low",
+      "detail": "GOT/PLT are writable at runtime; trivial to hijack if an arbitrary write is available.",
+      "evidence": []
+    },
+    {
+      "id": "NO_CANARY",
+      "title": "No stack protector",
+      "severity": "low",
+      "detail": "No __stack_chk_fail import: stack buffer overflows are easier to exploit.",
+      "evidence": []
+    },
+    {
+      "id": "NO_BUILD_ID",
+      "title": "No GNU build-id",
+      "severity": "low",
+      "detail": "Build-id missing, so the binary cannot be matched to a build server record.",
+      "evidence": []
+    },
+    {
+      "id": "API_IDENTITY_ENV",
+      "title": "Property/environment inspection",
+      "severity": "low",
+      "detail": "__system_property_get",
+      "evidence": [
+        "__system_property_get"
+      ]
+    },
+    {
+      "id": "STRIPPED",
+      "title": "Symbol table stripped",
+      "severity": "info",
+      "detail": "No .symtab: function names are not available for analysis.",
+      "evidence": []
+    },
+    {
+      "id": "JNI_EXPORTS",
+      "title": "Native JNI methods exported",
+      "severity": "info",
+      "detail": "2 Java_* entry point(s).",
+      "evidence": [
+        "Java_com_evil_Main_doThing",
+        "Java_com_evil_Main_getToken"
+      ]
+    }
+  ],
+  "risk": {
+    "score": 100,
+    "level": "critical"
+  },
+  "verdict": "ARM DYN armeabi-v7a (hard-float) | CRITICAL: Writable+executable memory segment, Executable stack, Suspicious dependency: libfrida-gadget.so",
+  "elapsed_ms": 14
+}

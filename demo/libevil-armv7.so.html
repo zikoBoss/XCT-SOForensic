@@ -1,0 +1,118 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>libevil-armv7.so — forensic report</title><style>
+:root{
+  --bg:#0d1117; --panel:#151b23; --panel2:#1b232e; --line:#283241;
+  --fg:#e6edf3; --muted:#8b98a5; --accent:#4493f8;
+  --critical:#e5484d; --high:#f76808; --medium:#f5a524; --low:#30a46c;
+  --info:#8b98a5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+h1,h2,h3{margin:0 0 10px;font-weight:650;letter-spacing:-0.01em}
+h1{font-size:24px}
+h2{font-size:16px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+  margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.title{display:flex;flex-direction:column;gap:6px;min-width:280px}
+.sub{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.badge.critical{background:rgba(229,72,77,.16);color:var(--critical);border:1px solid rgba(229,72,77,.45)}
+.badge.high{background:rgba(247,104,8,.14);color:var(--high);border:1px solid rgba(247,104,8,.42)}
+.badge.medium{background:rgba(245,165,36,.14);color:var(--medium);border:1px solid rgba(245,165,36,.42)}
+.badge.low{background:rgba(48,164,108,.14);color:var(--low);border:1px solid rgba(48,164,108,.42)}
+.badge.info,.badge.unknown{background:rgba(139,152,165,.14);color:var(--info);border:1px solid rgba(139,152,165,.35)}
+.score{display:flex;flex-direction:column;gap:8px;min-width:230px}
+.score .num{font-size:38px;font-weight:700;line-height:1}
+.score .num small{font-size:13px;color:var(--muted);font-weight:400}
+.bar{height:8px;border-radius:99px;background:#20262f;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .k{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.card .v{font-size:14px;word-break:break-word}
+table{width:100%;border-collapse:collapse;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);
+  vertical-align:top;font-size:13px}
+th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:11.5px;
+  text-transform:uppercase;letter-spacing:.06em;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.sev{font-weight:700;font-size:11px;letter-spacing:.05em}
+.sev.critical{color:var(--critical)} .sev.high{color:var(--high)}
+.sev.medium{color:var(--medium)} .sev.low{color:var(--low)} .sev.info{color:var(--info)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:14px}
+.kv .k{color:var(--muted)}
+.kv .v{word-break:break-all}
+.hash{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.hash b{display:inline-block;width:74px;color:var(--muted);font-weight:500}
+.pill{display:inline-block;padding:1px 7px;border-radius:6px;background:#1f2733;
+  border:1px solid var(--line);font-size:11.5px;margin:2px 3px 2px 0}
+.ent{display:inline-block;width:52px;height:5px;border-radius:99px;background:#20262f;vertical-align:middle;margin-right:6px}
+.ent > i{display:block;height:100%;border-radius:99px}
+details{margin:6px 0}
+summary{cursor:pointer;color:var(--accent)}
+.foot{margin-top:40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+.verdict{background:linear-gradient(180deg,rgba(68,147,248,.10),rgba(68,147,248,.02));
+  border:1px solid rgba(68,147,248,.30);border-radius:10px;padding:14px 16px;margin:18px 0}
+.hide{display:none}
+input.filter{background:var(--panel);border:1px solid var(--line);color:var(--fg);
+  border-radius:8px;padding:8px 10px;width:260px;font-size:13px}
+</style></head><body><div class='wrap'><div class='top'><div class='title'><h1 class='mono'>libevil-armv7.so</h1><div class='sub'>static ELF / Android native library triage · ARM DYN · 2026-12-13 17:58:25</div></div><div class='score'><div class='num' style='color:#e5484d'>100<small>/100 &nbsp;<span class="badge critical">CRITICAL</span></small></div><div class='bar'><i style='width:100%;background:#e5484d'></i></div><div class='sub'>risk score = weighted findings</div></div></div><div class='verdict'><b>Verdict.</b> ARM DYN armeabi-v7a (hard-float) | CRITICAL: Writable+executable memory segment, Executable stack, Suspicious dependency: libfrida-gadget.so</div><div class='hash'><b>SHA256</b>b624ec4889a8b376baaa34e77f549b5f125fd107847aa0469ef2005cc54e194f</div><div class='hash'><b>SHA1</b>3ce601488f6bdd8ca02ef7130c35da4803bb1d71</div><div class='hash'><b>MD5</b>0aa8f9757e5d93d3548611096af163be</div><h2>Profile</h2><div class='cards'><div class='card'><div class='k'>Architecture</div><div class='v'>ARM · 32-bit · little-endian</div></div><div class='card'><div class='k'>ELF type</div><div class='v'>DYN</div></div><div class='card'><div class='k'>ABI</div><div class='v'>armeabi-v7a (hard-float)</div></div><div class='card'><div class='k'>Android API</div><div class='v'>—</div></div><div class='card'><div class='k'>SONAME</div><div class='v'>libevil.so</div></div><div class='card'><div class='k'>Build ID</div><div class='v'>—</div></div><div class='card'><div class='k'>Size</div><div class='v'>1556 bytes</div></div><div class='card'><div class='k'>Sections / Segments</div><div class='v'>9 / 3</div></div><div class='card'><div class='k'>Symbols</div><div class='v'>3 exported · 9 imported</div></div><div class='card'><div class='k'>JNI exports</div><div class='v'>2</div></div><div class='card'><div class='k'>Toolchain</div><div class='v'>—</div></div></div><h2>Findings (26)</h2><table id='ftab'><thead><tr><th style='width:34px'>#</th><th style='width:96px'>Severity</th><th>Finding</th><th>Detail / evidence</th></tr></thead><tbody><tr><td class='num'>1</td><td><span class='sev critical'>CRITICAL</span></td><td><b>Writable+executable memory segment</b></td><td>1 PT_LOAD segment(s) are mapped RWX; typical of unpackers / self-modifying code.</td></tr><tr><td class='num'>2</td><td><span class='sev critical'>CRITICAL</span></td><td><b>Executable stack</b></td><td>PT_GNU_STACK requests an executable stack (code execution risk).</td></tr><tr><td class='num'>3</td><td><span class='sev critical'>CRITICAL</span></td><td><b>Suspicious dependency: libfrida-gadget.so</b></td><td>Frida gadget library linked</td></tr><tr><td class='num'>4</td><td><span class='sev critical'>CRITICAL</span></td><td><b>High-risk strings: Embedded private key</b></td><td>Embedded private key (PRIVATE KEY)<div class='sub mono' style='margin-top:6px'>PRIVATE KEY ×1</div></td></tr><tr><td class='num'>5</td><td><span class='sev critical'>CRITICAL</span></td><td><b>Instrumentation / hooking framework referenced</b></td><td>Frida instrumentation (frida); Frida gadget / library injection (gadget)<div class='sub mono' style='margin-top:6px'>frida ×1 · gadget ×1</div></td></tr><tr><td class='num'>6</td><td><span class='sev critical'>CRITICAL</span></td><td><b>High-risk strings: UPX magic, 360 Jiagu packer</b></td><td>UPX magic (UPX!); 360 Jiagu packer (libjiagu); UPX packer (upx)<div class='sub mono' style='margin-top:6px'>UPX! ×1 · libjiagu ×1 · upx ×1</div></td></tr><tr><td class='num'>7</td><td><span class='sev high'>HIGH</span></td><td><b>Text relocations present</b></td><td>DT_TEXTREL set: relocations patch executable code at load time.</td></tr><tr><td class='num'>8</td><td><span class='sev high'>HIGH</span></td><td><b>High-risk strings: ptrace (anti-debug), Reads own memory map</b></td><td>ptrace (anti-debug) (ptrace); Reads own memory map (/proc/self/maps); Reads own process status (/proc/self/status)<div class='sub mono' style='margin-top:6px'>ptrace ×2 · /proc/self/maps ×1 · /proc/self/status ×1</div></td></tr><tr><td class='num'>9</td><td><span class='sev high'>HIGH</span></td><td><b>High-risk strings: Path to su binary</b></td><td>Path to su binary (/system/bin/su)<div class='sub mono' style='margin-top:6px'>/system/bin/su ×1</div></td></tr><tr><td class='num'>10</td><td><span class='sev high'>HIGH</span></td><td><b>SMS capability referenced</b></td><td>SMS capability (SmsManager)<div class='sub mono' style='margin-top:6px'>SmsManager ×1</div></td></tr><tr><td class='num'>11</td><td><span class='sev high'>HIGH</span></td><td><b>Shell / process execution strings</b></td><td>Permission change (chmod)<div class='sub mono' style='margin-top:6px'>chmod ×1</div></td></tr><tr><td class='num'>12</td><td><span class='sev high'>HIGH</span></td><td><b>Process/shell execution APIs</b></td><td>system, fork<div class='sub mono' style='margin-top:6px'>system · fork</div></td></tr><tr><td class='num'>13</td><td><span class='sev high'>HIGH</span></td><td><b>Anti-debug APIs</b></td><td>ptrace<div class='sub mono' style='margin-top:6px'>ptrace</div></td></tr><tr><td class='num'>14</td><td><span class='sev medium'>MEDIUM</span></td><td><b>RPATH/RUNPATH set</b></td><td>Library search path is overridden: /data/local/tmp</td></tr><tr><td class='num'>15</td><td><span class='sev medium'>MEDIUM</span></td><td><b>High-risk strings: IMEI access</b></td><td>IMEI access (getDeviceId)<div class='sub mono' style='margin-top:6px'>getDeviceId ×1</div></td></tr><tr><td class='num'>16</td><td><span class='sev medium'>MEDIUM</span></td><td><b>Embedded URLs</b></td><td>2 URL(s) found.<div class='sub mono' style='margin-top:6px'>http://c2.evil-example.com/gate.php · https://10.13.37.5:8443/api/beacon</div></td></tr><tr><td class='num'>17</td><td><span class='sev medium'>MEDIUM</span></td><td><b>Hardcoded IPv4 addresses</b></td><td>1 address(es) found.<div class='sub mono' style='margin-top:6px'>10.13.37.5</div></td></tr><tr><td class='num'>18</td><td><span class='sev medium'>MEDIUM</span></td><td><b>Runtime code loading (dlopen/dlsym)</b></td><td>dlopen, dlsym<div class='sub mono' style='margin-top:6px'>dlopen · dlsym</div></td></tr><tr><td class='num'>19</td><td><span class='sev medium'>MEDIUM</span></td><td><b>Memory protection changes (mprotect/memfd)</b></td><td>mprotect<div class='sub mono' style='margin-top:6px'>mprotect</div></td></tr><tr><td class='num'>20</td><td><span class='sev medium'>MEDIUM</span></td><td><b>Network APIs</b></td><td>connect, socket<div class='sub mono' style='margin-top:6px'>connect · socket</div></td></tr><tr><td class='num'>21</td><td><span class='sev low'>LOW</span></td><td><b>No RELRO</b></td><td>GOT/PLT are writable at runtime; trivial to hijack if an arbitrary write is available.</td></tr><tr><td class='num'>22</td><td><span class='sev low'>LOW</span></td><td><b>No stack protector</b></td><td>No __stack_chk_fail import: stack buffer overflows are easier to exploit.</td></tr><tr><td class='num'>23</td><td><span class='sev low'>LOW</span></td><td><b>No GNU build-id</b></td><td>Build-id missing, so the binary cannot be matched to a build server record.</td></tr><tr><td class='num'>24</td><td><span class='sev low'>LOW</span></td><td><b>Property/environment inspection</b></td><td>__system_property_get<div class='sub mono' style='margin-top:6px'>__system_property_get</div></td></tr><tr><td class='num'>25</td><td><span class='sev info'>INFO</span></td><td><b>Symbol table stripped</b></td><td>No .symtab: function names are not available for analysis.</td></tr><tr><td class='num'>26</td><td><span class='sev info'>INFO</span></td><td><b>Native JNI methods exported</b></td><td>2 Java_* entry point(s).<div class='sub mono' style='margin-top:6px'>Java_com_evil_Main_doThing · Java_com_evil_Main_getToken</div></td></tr></tbody></table><h2>Hardening &amp; anomalies</h2><div class='grid2'><div class='kv'><div class='k'>pie</div><div class='v'>n/a (shared object)</div><div class='k'>relro</div><div class='v'>none</div><div class='k'>bind_now</div><div class='v'>False</div><div class='k'>nx</div><div class='v'>no</div><div class='k'>stack_canary</div><div class='v'>False</div><div class='k'>fortify_source</div><div class='v'>False</div><div class='k'>text_relocations</div><div class='v'>True</div><div class='k'>rwx_segments</div><div class='v'>1</div><div class='k'>symbolic</div><div class='v'>False</div><div class='k'>stripped</div><div class='v'>True</div></div><div class='kv' style='grid-template-columns:1fr'><div class='v sub'>No structural anomalies detected.</div></div></div><h2>Dependencies</h2><div class='card'><span class='pill mono'>libc.so</span><span class='pill mono'>liblog.so</span><span class='pill mono'>libdl.so</span><span class='pill mono'>libfrida-gadget.so</span><div class='sub' style='margin-top:8px'>RPATH/RUNPATH: /data/local/tmp</div></div><h2>Sections (8)</h2><table><thead><tr><th class='num'>#</th><th>Name</th><th>Type</th><th>Perm</th><th class='num'>Vaddr</th><th class='num'>Offset</th><th class='num'>Size</th><th>Entropy</th></tr></thead><tbody><tr><td class='num'>1</td><td class='mono'>.dynstr</td><td class='mono'>STRTAB</td><td class='mono'>A</td><td class='num mono'>0x1094</td><td class='num mono'>0x94</td><td class='num mono'>218</td><td><span class='ent'><i style='width:57%;background:#30a46c'></i></span><span class='mono'>4.56</span></td></tr><tr><td class='num'>2</td><td class='mono'>.dynsym</td><td class='mono'>DYNSYM</td><td class='mono'>A</td><td class='num mono'>0x1170</td><td class='num mono'>0x170</td><td class='num mono'>208</td><td><span class='ent'><i style='width:15%;background:#30a46c'></i></span><span class='mono'>1.22</span></td></tr><tr><td class='num'>3</td><td class='mono'>.hash</td><td class='mono'>HASH</td><td class='mono'>A</td><td class='num mono'>0x1240</td><td class='num mono'>0x240</td><td class='num mono'>64</td><td><span class='ent'><i style='width:19%;background:#30a46c'></i></span><span class='mono'>1.56</span></td></tr><tr><td class='num'>4</td><td class='mono'>.dynamic</td><td class='mono'>DYNAMIC</td><td class='mono'>AW</td><td class='num mono'>0x1280</td><td class='num mono'>0x280</td><td class='num mono'>104</td><td><span class='ent'><i style='width:23%;background:#30a46c'></i></span><span class='mono'>1.89</span></td></tr><tr><td class='num'>5</td><td class='mono'>.text</td><td class='mono'>PROGBITS</td><td class='mono'>AX</td><td class='num mono'>0x12e8</td><td class='num mono'>0x2e8</td><td class='num mono'>96</td><td><span class='ent'><i style='width:40%;background:#30a46c'></i></span><span class='mono'>3.25</span></td></tr><tr><td class='num'>6</td><td class='mono'>.rodata</td><td class='mono'>PROGBITS</td><td class='mono'>A</td><td class='num mono'>0x1348</td><td class='num mono'>0x348</td><td class='num mono'>250</td><td><span class='ent'><i style='width:64%;background:#30a46c'></i></span><span class='mono'>5.18</span></td></tr><tr><td class='num'>7</td><td class='mono'>.ARM.attributes</td><td class='mono'>ARM_ATTRIBUTES</td><td class='mono'>-</td><td class='num mono'>0x0</td><td class='num mono'>0x442</td><td class='num mono'>34</td><td><span class='ent'><i style='width:50%;background:#30a46c'></i></span><span class='mono'>4.07</span></td></tr><tr><td class='num'>8</td><td class='mono'>.shstrtab</td><td class='mono'>STRTAB</td><td class='mono'>-</td><td class='num mono'>0x0</td><td class='num mono'>0x464</td><td class='num mono'>72</td><td><span class='ent'><i style='width:49%;background:#30a46c'></i></span><span class='mono'>3.97</span></td></tr></tbody></table><h2>Segments (3)</h2><table><thead><tr><th class='num'>#</th><th>Type</th><th>Perm</th><th class='num'>Vaddr</th><th class='num'>Filesz</th><th class='num'>Memsz</th><th class='num'>Align</th></tr></thead><tbody><tr><td class='num'>0</td><td class='mono'>LOAD</td><td class='mono'>RWX</td><td class='num mono'>0x1000</td><td class='num mono'>0x4ac</td><td class='num mono'>0x4ac</td><td class='num mono'>0x1000</td></tr><tr><td class='num'>1</td><td class='mono'>DYNAMIC</td><td class='mono'>RW </td><td class='num mono'>0x1280</td><td class='num mono'>0x68</td><td class='num mono'>0x68</td><td class='num mono'>0x4</td></tr><tr><td class='num'>2</td><td class='mono'>GNU_STACK</td><td class='mono'>RWX</td><td class='num mono'>0x0</td><td class='num mono'>0x0</td><td class='num mono'>0x0</td><td class='num mono'>0x10</td></tr></tbody></table><h2>Indicators</h2><div class='grid2'><div class='card'><h3>urls · 2</h3><div class='mono' style='word-break:break-all;font-size:12px'>http://c2.evil-example.com/gate.php</div><div class='mono' style='word-break:break-all;font-size:12px'>https://10.13.37.5:8443/api/beacon</div></div><div class='card'><h3>ipv4 · 1</h3><div class='mono' style='word-break:break-all;font-size:12px'>10.13.37.5</div></div><div class='card'><h3>domains · 1</h3><div class='mono' style='word-break:break-all;font-size:12px'>c2.evil-example.com</div></div><div class='card'><h3>unix_paths · 5</h3><div class='mono' style='word-break:break-all;font-size:12px'>/data/local/tmp</div><div class='mono' style='word-break:break-all;font-size:12px'>/system/bin/su</div><div class='mono' style='word-break:break-all;font-size:12px'>/proc/self/maps</div><div class='mono' style='word-break:break-all;font-size:12px'>/proc/self/status</div><div class='mono' style='word-break:break-all;font-size:12px'>/data/local/tmp/payload</div></div></div><h2>Matched signatures (13)</h2><table><thead><tr><th>Severity</th><th>Category</th><th>Signature</th><th class='num'>Hits</th><th>Examples</th></tr></thead><tbody><tr><td><span class='sev critical'>CRITICAL</span></td><td class='mono'>crypto</td><td><b>PRIVATE KEY</b><div class='sub'>Embedded private key</div></td><td class='num'>1</td><td class='mono sub'>-----BEGIN RSA PRIVATE KEY-----</td></tr><tr><td><span class='sev critical'>CRITICAL</span></td><td class='mono'>hook_framework</td><td><b>frida</b><div class='sub'>Frida instrumentation</div></td><td class='num'>1</td><td class='mono sub'>frida</td></tr><tr><td><span class='sev critical'>CRITICAL</span></td><td class='mono'>packer</td><td><b>UPX!</b><div class='sub'>UPX magic</div></td><td class='num'>1</td><td class='mono sub'>UPX!</td></tr><tr><td><span class='sev high'>HIGH</span></td><td class='mono'>anti_debug</td><td><b>ptrace</b><div class='sub'>ptrace (anti-debug)</div></td><td class='num'>2</td><td class='mono sub'>ptrace</td></tr><tr><td><span class='sev high'>HIGH</span></td><td class='mono'>hook_framework</td><td><b>gadget</b><div class='sub'>Frida gadget / library injection</div></td><td class='num'>1</td><td class='mono sub'>libfrida-gadget.so</td></tr><tr><td><span class='sev high'>HIGH</span></td><td class='mono'>root_check</td><td><b>/system/bin/su</b><div class='sub'>Path to su binary</div></td><td class='num'>1</td><td class='mono sub'>/system/bin/su</td></tr><tr><td><span class='sev high'>HIGH</span></td><td class='mono'>anti_debug</td><td><b>/proc/self/maps</b><div class='sub'>Reads own memory map</div></td><td class='num'>1</td><td class='mono sub'>/proc/self/maps</td></tr><tr><td><span class='sev high'>HIGH</span></td><td class='mono'>sms</td><td><b>SmsManager</b><div class='sub'>SMS capability</div></td><td class='num'>1</td><td class='mono sub'>SmsManager</td></tr><tr><td><span class='sev high'>HIGH</span></td><td class='mono'>packer</td><td><b>libjiagu</b><div class='sub'>360 Jiagu packer</div></td><td class='num'>1</td><td class='mono sub'>libjiagu.so</td></tr><tr><td><span class='sev high'>HIGH</span></td><td class='mono'>packer</td><td><b>upx</b><div class='sub'>UPX packer</div></td><td class='num'>1</td><td class='mono sub'>UPX!</td></tr><tr><td><span class='sev medium'>MEDIUM</span></td><td class='mono'>anti_debug</td><td><b>/proc/self/status</b><div class='sub'>Reads own process status</div></td><td class='num'>1</td><td class='mono sub'>/proc/self/status</td></tr><tr><td><span class='sev medium'>MEDIUM</span></td><td class='mono'>exec</td><td><b>chmod</b><div class='sub'>Permission change</div></td><td class='num'>1</td><td class='mono sub'>chmod 777 /data/local/tmp/payload</td></tr><tr><td><span class='sev medium'>MEDIUM</span></td><td class='mono'>telephony</td><td><b>getDeviceId</b><div class='sub'>IMEI access</div></td><td class='num'>1</td><td class='mono sub'>getDeviceId</td></tr></tbody></table><h2>Imports by library</h2><details><summary><b>&lt;unversioned&gt;</b> — 9 symbol(s)</summary><div class='card mono' style='margin-top:8px'>__system_property_get, connect, dlopen, dlsym, fork, mprotect, ptrace, socket, system</div></details><h2>JNI exports (2)</h2><div class='card mono' style='font-size:12px'>Java_com_evil_Main_doThing<br>Java_com_evil_Main_getToken</div><h2>String sample</h2><div class='card mono' style='font-size:12px;max-height:420px;overflow:auto;white-space:pre-wrap'>dlopen
+dlsym
+ptrace
+system
+socket
+connect
+__system_property_get
+mprotect
+fork
+JNI_OnLoad
+Java_com_evil_Main_doThing
+Java_com_evil_Main_getToken
+libc.so
+liblog.so
+libdl.so
+libfrida-gadget.so
+libevil.so
+/data/local/tmp
+http://c2.evil-example.com/gate.php
+https://10.13.37.5:8443/api/beacon
+10.13.37.5
+/system/bin/su
+/proc/self/maps
+/proc/self/status
+chmod 777 /data/local/tmp/payload
+-----BEGIN RSA PRIVATE KEY-----
+frida
+ptrace
+getDeviceId
+SmsManager
+libjiagu.so
+UPX!
+aeabi
+ARM v7
+.dynstr
+.dynsym
+.hash
+.dynamic
+.text
+.rodata</div><div class='foot'>Generated by soforensic 1.0.0 · static analysis only, the sample was never executed. Findings are heuristics and must be correlated with dynamic analysis.</div></div><script>
+function filterTable(inputId, tableId){
+  const q = document.getElementById(inputId).value.toLowerCase();
+  document.querySelectorAll('#'+tableId+' tbody tr').forEach(tr=>{
+    tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+</script></body></html>

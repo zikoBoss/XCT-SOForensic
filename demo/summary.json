@@ -1,0 +1,55 @@
+{
+  "count": 2,
+  "reports": [
+    {
+      "file": "libevil-armv7.so",
+      "sha256": "b624ec4889a8b376baaa34e77f549b5f125fd107847aa0469ef2005cc54e194f",
+      "abi": "armeabi-v7a (hard-float)",
+      "risk": {
+        "score": 100,
+        "level": "critical"
+      },
+      "findings": [
+        "Writable+executable memory segment",
+        "Executable stack",
+        "Suspicious dependency: libfrida-gadget.so",
+        "High-risk strings: Embedded private key",
+        "Instrumentation / hooking framework referenced",
+        "High-risk strings: UPX magic, 360 Jiagu packer",
+        "Text relocations present",
+        "High-risk strings: ptrace (anti-debug), Reads own memory map",
+        "High-risk strings: Path to su binary",
+        "SMS capability referenced",
+        "Shell / process execution strings",
+        "Process/shell execution APIs",
+        "Anti-debug APIs",
+        "RPATH/RUNPATH set",
+        "High-risk strings: IMEI access",
+        "Embedded URLs",
+        "Hardcoded IPv4 addresses",
+        "Runtime code loading (dlopen/dlsym)",
+        "Memory protection changes (mprotect/memfd)",
+        "Network APIs",
+        "No RELRO",
+        "No stack protector",
+        "No GNU build-id",
+        "Property/environment inspection",
+        "Symbol table stripped",
+        "Native JNI methods exported"
+      ]
+    },
+    {
+      "file": "librsjni.so",
+      "sha256": "ca754bc0d51764af3286ce6ef088473479062738648c596c8ff61fa21ab3530e",
+      "abi": "armeabi-v7a (soft-float)",
+      "risk": {
+        "score": 6,
+        "level": "low"
+      },
+      "findings": [
+        "Runtime code loading (dlopen/dlsym)",
+        "Symbol table stripped"
+      ]
+    }
+  ]
+}

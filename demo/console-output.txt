@@ -1,0 +1,97 @@
+soforensic 1.0.0 — static forensics for ELF / Android native libraries
+analysing 1 sample(s)…
+──────────────────────────────────────────────────────────────────────────────
+ libevil-armv7.so   [CRITICAL 100/100]
+──────────────────────────────────────────────────────────────────────────────
+  SHA256     b624ec4889a8b376baaa34e77f549b5f125fd107847aa0469ef2005cc54e194f
+  MD5        0aa8f9757e5d93d3548611096af163be
+  SIZE       1556 bytes
+  FORMAT     ARM DYN 32-bit little-endian ELF32
+  ABI        armeabi-v7a (hard-float)
+  SONAME     libevil.so
+  NEEDED     libc.so, liblog.so, libdl.so, libfrida-gadget.so
+  ARM ATTRS  cpu=ARM v7  arch=ARMv7  profile=A  thumb=Thumb-2  fp=VFPv3
+  HARDENING  PIE:n/a (shared object)  RELRO:none  NX:no  Canary:no  FORTIFY:no  STRIPPED:yes
+  IMPHASH    178aed6b7a8dfd60cea89783544d8b75
+  SYMBOLS    3 exported / 9 imported  JNI:2  obfuscated:0
+  RELOCS     0 total, 0 to executable code
+
+ FINDINGS (26)
+   1. [CRITICAL] Writable+executable memory segment
+      1 PT_LOAD segment(s) are mapped RWX; typical of unpackers / self-modifying code.
+   2. [CRITICAL] Executable stack
+      PT_GNU_STACK requests an executable stack (code execution risk).
+   3. [CRITICAL] Suspicious dependency: libfrida-gadget.so
+      Frida gadget library linked
+   4. [CRITICAL] High-risk strings: Embedded private key
+      Embedded private key (PRIVATE KEY)
+      • PRIVATE KEY ×1
+   5. [CRITICAL] Instrumentation / hooking framework referenced
+      Frida instrumentation (frida); Frida gadget / library injection (gadget)
+      • frida ×1  • gadget ×1
+   6. [CRITICAL] High-risk strings: UPX magic, 360 Jiagu packer
+      UPX magic (UPX!); 360 Jiagu packer (libjiagu); UPX packer (upx)
+      • UPX! ×1  • libjiagu ×1  • upx ×1
+   7. [HIGH    ] Text relocations present
+      DT_TEXTREL set: relocations patch executable code at load time.
+   8. [HIGH    ] High-risk strings: ptrace (anti-debug), Reads own memory map
+      ptrace (anti-debug) (ptrace); Reads own memory map (/proc/self/maps); Reads own process status (/proc/self/status)
+      • ptrace ×2  • /proc/self/maps ×1  • /proc/self/status ×1
+   9. [HIGH    ] High-risk strings: Path to su binary
+      Path to su binary (/system/bin/su)
+      • /system/bin/su ×1
+  10. [HIGH    ] SMS capability referenced
+      SMS capability (SmsManager)
+      • SmsManager ×1
+  11. [HIGH    ] Shell / process execution strings
+      Permission change (chmod)
+      • chmod ×1
+  12. [HIGH    ] Process/shell execution APIs
+      system, fork
+      • system  • fork
+  13. [HIGH    ] Anti-debug APIs
+      ptrace
+      • ptrace
+  14. [MEDIUM  ] RPATH/RUNPATH set
+      Library search path is overridden: /data/local/tmp
+  15. [MEDIUM  ] High-risk strings: IMEI access
+      IMEI access (getDeviceId)
+      • getDeviceId ×1
+  16. [MEDIUM  ] Embedded URLs
+      2 URL(s) found.
+      • http://c2.evil-example.com/gate.php  • https://10.13.37.5:8443/api/beacon
+  17. [MEDIUM  ] Hardcoded IPv4 addresses
+      1 address(es) found.
+      • 10.13.37.5
+  18. [MEDIUM  ] Runtime code loading (dlopen/dlsym)
+      dlopen, dlsym
+      • dlopen  • dlsym
+  19. [MEDIUM  ] Memory protection changes (mprotect/memfd)
+      mprotect
+      • mprotect
+  20. [MEDIUM  ] Network APIs
+      connect, socket
+      • connect  • socket
+  21. [LOW     ] No RELRO
+      GOT/PLT are writable at runtime; trivial to hijack if an arbitrary write is available.
+  22. [LOW     ] No stack protector
+      No __stack_chk_fail import: stack buffer overflows are easier to exploit.
+  23. [LOW     ] No GNU build-id
+      Build-id missing, so the binary cannot be matched to a build server record.
+  24. [LOW     ] Property/environment inspection
+      __system_property_get
+      • __system_property_get
+  25. [INFO    ] Symbol table stripped
+      No .symtab: function names are not available for analysis.
+  26. [INFO    ] Native JNI methods exported
+      2 Java_* entry point(s).
+      • Java_com_evil_Main_doThing  • Java_com_evil_Main_getToken
+
+ INDICATORS
+  unix_paths             5
+  urls                   2
+  domains                1
+  ipv4                   1
+
+ VERDICT: ARM DYN armeabi-v7a (hard-float) | CRITICAL: Writable+executable memory segment, Executable stack, Suspicious dependency: libfrida-gadget.so
+ analysed in 14 ms

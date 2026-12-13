@@ -1,0 +1,1087 @@
+{
+  "tool": {
+    "name": "soforensic",
+    "version": "1.0.0",
+    "mode": "static",
+    "generated": "2026-12-13 17:58:25"
+  },
+  "file": {
+    "name": "librsjni.so",
+    "path": "/usr/lib/android-sdk/build-tools/35.0.0/renderscript/lib/packaged/armeabi-v7a/librsjni.so",
+    "size": 59888,
+    "hashes": {
+      "md5": "9a8968c6b8aac9a95ec3b6a3a90c4286",
+      "sha1": "658ef6ae68b29c41329f616a43ad6ffc83d3ab32",
+      "sha256": "ca754bc0d51764af3286ce6ef088473479062738648c596c8ff61fa21ab3530e",
+      "size": 59888
+    },
+    "mtime": "2026-12-11 07:36:02",
+    "mode": "0o755"
+  },
+  "format": {
+    "valid": true,
+    "elf_class": "ELF32",
+    "bits": 32,
+    "endian": "little",
+    "osabi": 0,
+    "abi_version": 0,
+    "machine": "ARM",
+    "machine_id": 40,
+    "arch": "ARM",
+    "type": "DYN",
+    "entry": 0,
+    "flags": 83886592,
+    "section_count": 27,
+    "segment_count": 8,
+    "has_section_headers": true,
+    "has_program_headers": true
+  },
+  "android": {
+    "abi": "armeabi-v7a (soft-float)",
+    "api_level": null,
+    "soname": "librsjni.so",
+    "needed": [
+      "libjnigraphics.so",
+      "liblog.so",
+      "libc.so",
+      "libm.so",
+      "libdl.so"
+    ],
+    "rpath": [],
+    "build_id": "b23c23135fbe112c85fa7a7f808fcca2",
+    "arm_attributes": {
+      "vendor": "aeabi",
+      "cpu_name": "ARM v7",
+      "cpu_arch": "ARMv7",
+      "cpu_arch_profile": "A",
+      "arm_isa_use": "ARM",
+      "thumb_isa_use": "Thumb-2",
+      "fp_arch": "VFPv3",
+      "abi_align_needed": 1,
+      "abi_enum_size": "int",
+      "cpu_unaligned_access": "v6"
+    },
+    "comment": "",
+    "toolchain": "",
+    "eabi_version": 5,
+    "hard_float": false,
+    "thumb": false
+  },
+  "hardening": {
+    "pie": "n/a (shared object)",
+    "relro": "full",
+    "bind_now": true,
+    "nx": "yes",
+    "stack_canary": true,
+    "fortify_source": false,
+    "rwx_segments": 0,
+    "text_relocations": false,
+    "rpath": [],
+    "symbolic": false,
+    "static_tls": false,
+    "init_array": true,
+    "stripped": true,
+    "debug_sections": []
+  },
+  "sections": [
+    {
+      "index": 1,
+      "name": ".note.gnu.build-id",
+      "type": "NOTE",
+      "flags": "A",
+      "addr": 308,
+      "offset": 308,
+      "size": 32,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 3.9619,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 2,
+      "name": ".dynsym",
+      "type": "DYNSYM",
+      "flags": "A",
+      "addr": 340,
+      "offset": 340,
+      "size": 992,
+      "entsize": 16,
+      "link": 3,
+      "info": 1,
+      "entropy": 2.6398,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 3,
+      "name": ".dynstr",
+      "type": "STRTAB",
+      "flags": "A",
+      "addr": 1332,
+      "offset": 1332,
+      "size": 1021,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 4.7476,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 4,
+      "name": ".gnu.hash",
+      "type": "GNU_HASH",
+      "flags": "A",
+      "addr": 2356,
+      "offset": 2356,
+      "size": 260,
+      "entsize": 4,
+      "link": 2,
+      "info": 0,
+      "entropy": 5.7106,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 5,
+      "name": ".hash",
+      "type": "HASH",
+      "flags": "A",
+      "addr": 2616,
+      "offset": 2616,
+      "size": 404,
+      "entsize": 4,
+      "link": 2,
+      "info": 0,
+      "entropy": 1.5517,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 6,
+      "name": ".gnu.version",
+      "type": "GNU_VERSYM",
+      "flags": "A",
+      "addr": 3020,
+      "offset": 3020,
+      "size": 124,
+      "entsize": 2,
+      "link": 2,
+      "info": 0,
+      "entropy": 1.4915,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 7,
+      "name": ".gnu.version_d",
+      "type": "GNU_VERDEF",
+      "flags": "A",
+      "addr": 3144,
+      "offset": 3144,
+      "size": 28,
+      "entsize": 0,
+      "link": 3,
+      "info": 1,
+      "entropy": 1.841,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 8,
+      "name": ".gnu.version_r",
+      "type": "GNU_VERNEED",
+      "flags": "A",
+      "addr": 3172,
+      "offset": 3172,
+      "size": 64,
+      "entsize": 0,
+      "link": 3,
+      "info": 2,
+      "entropy": 1.8465,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 9,
+      "name": ".rel.dyn",
+      "type": "REL",
+      "flags": "A",
+      "addr": 3236,
+      "offset": 3236,
+      "size": 2416,
+      "entsize": 8,
+      "link": 2,
+      "info": 0,
+      "entropy": 2.6203,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 10,
+      "name": ".rel.plt",
+      "type": "REL",
+      "flags": "A",
+      "addr": 5652,
+      "offset": 5652,
+      "size": 304,
+      "entsize": 8,
+      "link": 2,
+      "info": 20,
+      "entropy": 3.312,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 11,
+      "name": ".plt",
+      "type": "PROGBITS",
+      "flags": "AX",
+      "addr": 5956,
+      "offset": 5956,
+      "size": 476,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 3.9904,
+      "alloc": true,
+      "write": false,
+      "exec": true
+    },
+    {
+      "index": 12,
+      "name": ".text",
+      "type": "PROGBITS",
+      "flags": "AX",
+      "addr": 6432,
+      "offset": 6432,
+      "size": 29828,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 6.7246,
+      "alloc": true,
+      "write": false,
+      "exec": true
+    },
+    {
+      "index": 13,
+      "name": ".ARM.exidx",
+      "type": "ARM_EXIDX",
+      "flags": "A",
+      "addr": 36260,
+      "offset": 36260,
+      "size": 968,
+      "entsize": 8,
+      "link": 12,
+      "info": 0,
+      "entropy": 5.0117,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 14,
+      "name": ".ARM.extab",
+      "type": "PROGBITS",
+      "flags": "A",
+      "addr": 37228,
+      "offset": 37228,
+      "size": 144,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 2.9936,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 15,
+      "name": ".rodata",
+      "type": "PROGBITS",
+      "flags": "AMS",
+      "addr": 37372,
+      "offset": 37372,
+      "size": 12211,
+      "entsize": 1,
+      "link": 0,
+      "info": 0,
+      "entropy": 5.1072,
+      "alloc": true,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 16,
+      "name": ".fini_array",
+      "type": "FINI_ARRAY",
+      "flags": "AW",
+      "addr": 56780,
+      "offset": 52684,
+      "size": 8,
+      "entsize": 4,
+      "link": 0,
+      "info": 0,
+      "entropy": 1.0613,
+      "alloc": true,
+      "write": true,
+      "exec": false
+    },
+    {
+      "index": 17,
+      "name": ".data.rel.ro",
+      "type": "PROGBITS",
+      "flags": "AW",
+      "addr": 56788,
+      "offset": 52692,
+      "size": 72,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 2.6873,
+      "alloc": true,
+      "write": true,
+      "exec": false
+    },
+    {
+      "index": 18,
+      "name": ".init_array",
+      "type": "INIT_ARRAY",
+      "flags": "AW",
+      "addr": 56860,
+      "offset": 52764,
+      "size": 4,
+      "entsize": 4,
+      "link": 0,
+      "info": 0,
+      "entropy": 0.0,
+      "alloc": true,
+      "write": true,
+      "exec": false
+    },
+    {
+      "index": 19,
+      "name": ".dynamic",
+      "type": "DYNAMIC",
+      "flags": "AW",
+      "addr": 56864,
+      "offset": 52768,
+      "size": 296,
+      "entsize": 8,
+      "link": 3,
+      "info": 0,
+      "entropy": 2.7519,
+      "alloc": true,
+      "write": true,
+      "exec": false
+    },
+    {
+      "index": 20,
+      "name": ".got",
+      "type": "PROGBITS",
+      "flags": "AW",
+      "addr": 57160,
+      "offset": 53064,
+      "size": 184,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 1.3911,
+      "alloc": true,
+      "write": true,
+      "exec": false
+    },
+    {
+      "index": 21,
+      "name": ".data",
+      "type": "PROGBITS",
+      "flags": "AW",
+      "addr": 57344,
+      "offset": 53248,
+      "size": 1124,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 4.3019,
+      "alloc": true,
+      "write": true,
+      "exec": false
+    },
+    {
+      "index": 22,
+      "name": ".bss",
+      "type": "NOBITS",
+      "flags": "AW",
+      "addr": 58468,
+      "offset": 54372,
+      "size": 925,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 0.0,
+      "alloc": true,
+      "write": true,
+      "exec": false
+    },
+    {
+      "index": 23,
+      "name": ".note.gnu.gold-version",
+      "type": "NOTE",
+      "flags": "-",
+      "addr": 0,
+      "offset": 54372,
+      "size": 28,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 2.9464,
+      "alloc": false,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 24,
+      "name": ".ARM.attributes",
+      "type": "ARM_ATTRIBUTES",
+      "flags": "-",
+      "addr": 0,
+      "offset": 54400,
+      "size": 56,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 4.5796,
+      "alloc": false,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 25,
+      "name": ".gnu_debugdata",
+      "type": "PROGBITS",
+      "flags": "-",
+      "addr": 0,
+      "offset": 54456,
+      "size": 4080,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 7.9533,
+      "alloc": false,
+      "write": false,
+      "exec": false
+    },
+    {
+      "index": 26,
+      "name": ".shstrtab",
+      "type": "STRTAB",
+      "flags": "-",
+      "addr": 0,
+      "offset": 58536,
+      "size": 269,
+      "entsize": 0,
+      "link": 0,
+      "info": 0,
+      "entropy": 4.2958,
+      "alloc": false,
+      "write": false,
+      "exec": false
+    }
+  ],
+  "segments": [
+    {
+      "index": 0,
+      "type": "PHDR",
+      "flags": "R  ",
+      "offset": 52,
+      "vaddr": 52,
+      "filesz": 256,
+      "memsz": 256,
+      "align": 4,
+      "exec": false,
+      "write": false
+    },
+    {
+      "index": 1,
+      "type": "LOAD",
+      "flags": "R X",
+      "offset": 0,
+      "vaddr": 0,
+      "filesz": 49583,
+      "memsz": 49583,
+      "align": 4096,
+      "exec": true,
+      "write": false
+    },
+    {
+      "index": 2,
+      "type": "LOAD",
+      "flags": "RW ",
+      "offset": 52684,
+      "vaddr": 56780,
+      "filesz": 1688,
+      "memsz": 2613,
+      "align": 4096,
+      "exec": false,
+      "write": true
+    },
+    {
+      "index": 3,
+      "type": "DYNAMIC",
+      "flags": "RW ",
+      "offset": 52768,
+      "vaddr": 56864,
+      "filesz": 296,
+      "memsz": 296,
+      "align": 4,
+      "exec": false,
+      "write": true
+    },
+    {
+      "index": 4,
+      "type": "NOTE",
+      "flags": "R  ",
+      "offset": 308,
+      "vaddr": 308,
+      "filesz": 32,
+      "memsz": 32,
+      "align": 4,
+      "exec": false,
+      "write": false
+    },
+    {
+      "index": 5,
+      "type": "GNU_STACK",
+      "flags": "RW ",
+      "offset": 0,
+      "vaddr": 0,
+      "filesz": 0,
+      "memsz": 0,
+      "align": 16,
+      "exec": false,
+      "write": true
+    },
+    {
+      "index": 6,
+      "type": "0x70000001",
+      "flags": "R  ",
+      "offset": 36260,
+      "vaddr": 36260,
+      "filesz": 968,
+      "memsz": 968,
+      "align": 4,
+      "exec": false,
+      "write": false
+    },
+    {
+      "index": 7,
+      "type": "GNU_RELRO",
+      "flags": "RW ",
+      "offset": 52684,
+      "vaddr": 56780,
+      "filesz": 564,
+      "memsz": 564,
+      "align": 4,
+      "exec": false,
+      "write": true
+    }
+  ],
+  "symbols": {
+    "imphash": "d86d8de617fb5f21e8fe69ad3225bdf7",
+    "exphash": "3a35bd4681ed2152eb226026e9750ab6",
+    "largest_functions": [
+      {
+        "name": "_Z11loadSymbolsPvR13dispatchTablei",
+        "size": 4516
+      },
+      {
+        "name": "_Unwind_VRS_Interpret",
+        "size": 684
+      },
+      {
+        "name": "_Unwind_VRS_Pop",
+        "size": 368
+      },
+      {
+        "name": "_Unwind_VRS_Set",
+        "size": 208
+      },
+      {
+        "name": "_Unwind_VRS_Get",
+        "size": 200
+      },
+      {
+        "name": "_Unwind_RaiseException",
+        "size": 180
+      },
+      {
+        "name": "JNI_OnLoad",
+        "size": 128
+      },
+      {
+        "name": "_Unwind_Resume",
+        "size": 100
+      },
+      {
+        "name": "decode_eht_entry",
+        "size": 82
+      },
+      {
+        "name": "unw_set_reg",
+        "size": 74
+      },
+      {
+        "name": "unw_init_local",
+        "size": 72
+      },
+      {
+        "name": "_Unwind_GetRegionStart",
+        "size": 64
+      },
+      {
+        "name": "_Unwind_GetLanguageSpecificData",
+        "size": 64
+      },
+      {
+        "name": "unw_set_fpreg",
+        "size": 60
+      },
+      {
+        "name": "unw_get_fpreg",
+        "size": 54
+      }
+    ],
+    "exported_count": 36,
+    "imported_count": 25,
+    "has_symtab": false,
+    "exported": [
+      {
+        "name": "unw_set_reg",
+        "value": 32661,
+        "size": 74,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_step",
+        "value": 32849,
+        "size": 6,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_get_proc_name",
+        "value": 32907,
+        "size": 32,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_is_signal_frame",
+        "value": 32957,
+        "size": 12,
+        "type": "FUNC"
+      },
+      {
+        "name": "__aeabi_unwind_cpp_pr0",
+        "value": 31545,
+        "size": 8,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_get_proc_info",
+        "value": 32855,
+        "size": 32,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Unwind_RaiseException",
+        "value": 31665,
+        "size": 180,
+        "type": "FUNC"
+      },
+      {
+        "name": "__aeabi_unwind_cpp_pr1",
+        "value": 31649,
+        "size": 8,
+        "type": "FUNC"
+      },
+      {
+        "name": "decode_eht_entry",
+        "value": 30001,
+        "size": 82,
+        "type": "FUNC"
+      },
+      {
+        "name": "__bss_start",
+        "value": 58468,
+        "size": 0,
+        "type": "NOTYPE"
+      },
+      {
+        "name": "_Z14loadIOSuppSymsPvR8ioSuppDT",
+        "value": 29949,
+        "size": 52,
+        "type": "FUNC"
+      },
+      {
+        "name": "__aeabi_unwind_cpp_pr2",
+        "value": 31657,
+        "size": 8,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_init_local",
+        "value": 32537,
+        "size": 72,
+        "type": "FUNC"
+      },
+      {
+        "name": "_end",
+        "value": 59393,
+        "size": 0,
+        "type": "NOTYPE"
+      },
+      {
+        "name": "unw_get_fpreg",
+        "value": 32735,
+        "size": 54,
+        "type": "FUNC"
+      },
+      {
+        "name": "JNI_OnLoad",
+        "value": 6449,
+        "size": 128,
+        "type": "FUNC"
+      },
+      {
+        "name": "_edata",
+        "value": 58468,
+        "size": 0,
+        "type": "NOTYPE"
+      },
+      {
+        "name": "_Unwind_VRS_Interpret",
+        "value": 30085,
+        "size": 684,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_get_reg",
+        "value": 32609,
+        "size": 52,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Unwind_GetRegionStart",
+        "value": 32301,
+        "size": 64,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Unwind_VRS_Pop",
+        "value": 31177,
+        "size": 368,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Unwind_VRS_Set",
+        "value": 30969,
+        "size": 208,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_save_vfp_as_X",
+        "value": 32969,
+        "size": 6,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_resume",
+        "value": 32887,
+        "size": 20,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_regname",
+        "value": 32951,
+        "size": 6,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Unwind_DeleteException",
+        "value": 32365,
+        "size": 12,
+        "type": "FUNC"
+      },
+      {
+        "name": "__gnu_unwind_frame",
+        "value": 32377,
+        "size": 22,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Z11loadSymbolsPvR13dispatchTablei",
+        "value": 25433,
+        "size": 4516,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_getcontext",
+        "value": 32400,
+        "size": 0,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Unwind_Complete",
+        "value": 32133,
+        "size": 2,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_set_fpreg",
+        "value": 32789,
+        "size": 60,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_is_fpreg",
+        "value": 32939,
+        "size": 12,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Unwind_VRS_Get",
+        "value": 30769,
+        "size": 200,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Unwind_Resume",
+        "value": 32137,
+        "size": 100,
+        "type": "FUNC"
+      },
+      {
+        "name": "_Unwind_GetLanguageSpecificData",
+        "value": 32237,
+        "size": 64,
+        "type": "FUNC"
+      },
+      {
+        "name": "unw_local_addr_space",
+        "value": 58464,
+        "size": 4,
+        "type": "OBJECT"
+      }
+    ],
+    "jni_exports": [],
+    "jni_entry_points": [
+      "JNI_OnLoad"
+    ],
+    "obfuscated_export_count": 1,
+    "obfuscated_exports_sample": [
+      "_end"
+    ],
+    "imports_by_library": {
+      "libc.so": [
+        "__cxa_atexit",
+        "__cxa_finalize",
+        "__sF",
+        "__stack_chk_fail",
+        "__stack_chk_guard",
+        "abort",
+        "calloc",
+        "fflush",
+        "fprintf",
+        "free",
+        "malloc",
+        "snprintf"
+      ],
+      "<unversioned>": [
+        "AndroidBitmap_getInfo",
+        "AndroidBitmap_lockPixels",
+        "AndroidBitmap_unlockPixels",
+        "__aeabi_memclr4",
+        "__aeabi_memclr8",
+        "__aeabi_memcpy",
+        "__android_log_print",
+        "__gnu_Unwind_Find_exidx"
+      ],
+      "libdl.so": [
+        "dladdr",
+        "dlclose",
+        "dlerror",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    "api_categories": {
+      "dynamic_loading": [
+        "dlopen",
+        "dlsym"
+      ],
+      "logging": [
+        "__android_log_print"
+      ],
+      "hardening": [
+        "__stack_chk_fail",
+        "__stack_chk_guard",
+        "abort"
+      ]
+    },
+    "api_rules": [
+      {
+        "category": "dynamic_loading",
+        "severity": "high",
+        "label": "Runtime library loading",
+        "symbols": [
+          "dlopen"
+        ],
+        "count": 1
+      },
+      {
+        "category": "dynamic_loading",
+        "severity": "medium",
+        "label": "Runtime symbol resolution",
+        "symbols": [
+          "dlsym"
+        ],
+        "count": 1
+      },
+      {
+        "category": "logging",
+        "severity": "info",
+        "label": "Android logging",
+        "symbols": [
+          "__android_log_print"
+        ],
+        "count": 1
+      },
+      {
+        "category": "hardening",
+        "severity": "info",
+        "label": "Stack protector / abort",
+        "symbols": [
+          "__stack_chk_fail",
+          "__stack_chk_guard",
+          "abort"
+        ],
+        "count": 3
+      }
+    ]
+  },
+  "relocations": {
+    "total": 340,
+    "by_type": {
+      "R_ARM_RELATIVE": 297,
+      "R_ARM_JUMP_SLOT": 38,
+      "R_ARM_GLOB_DAT": 5
+    },
+    "text_relocations": 0,
+    "plt_relocations": 38
+  },
+  "strings": {
+    "count": 1223,
+    "printable_ratio": 0.44,
+    "entropy": 6.5455,
+    "iocs": {
+      "urls": [],
+      "domains": [],
+      "ipv4": [],
+      "emails": [],
+      "unix_paths": [],
+      "windows_paths": [],
+      "btc_addresses": [],
+      "eth_addresses": [],
+      "user_agents": [],
+      "base64_blobs": [
+        {
+          "value": "android/support/v8/renderscript/RenderScript",
+          "offset": 37372
+        }
+      ],
+      "hex_blobs": [],
+      "high_entropy_strings": []
+    },
+    "keyword_hits": [],
+    "sample": [
+      "__cxa_finalize",
+      "LIBC",
+      "libc.so",
+      "librsjni.so",
+      "__cxa_atexit",
+      "AndroidBitmap_getInfo",
+      "AndroidBitmap_lockPixels",
+      "AndroidBitmap_unlockPixels",
+      "JNI_OnLoad",
+      "_Z11loadSymbolsPvR13dispatchTablei",
+      "_Z14loadIOSuppSymsPvR8ioSuppDT",
+      "__aeabi_memclr4",
+      "__aeabi_memclr8",
+      "__aeabi_memcpy",
+      "__aeabi_unwind_cpp_pr0",
+      "__aeabi_unwind_cpp_pr1",
+      "__android_log_print",
+      "__stack_chk_fail",
+      "__stack_chk_guard",
+      "calloc",
+      "dlclose",
+      "libdl.so",
+      "dlerror",
+      "dlopen",
+      "dlsym",
+      "free",
+      "malloc",
+      "decode_eht_entry",
+      "_Unwind_VRS_Interpret",
+      "unw_get_reg",
+      "unw_set_reg",
+      "_Unwind_VRS_Pop",
+      "_Unwind_VRS_Get",
+      "unw_save_vfp_as_X",
+      "unw_get_fpreg",
+      "fprintf",
+      "fflush",
+      "abort",
+      "__sF",
+      "_Unwind_VRS_Set"
+    ]
+  },
+  "anomalies": [],
+  "findings": [
+    {
+      "id": "API_DYNAMIC_LOADING",
+      "title": "Runtime code loading (dlopen/dlsym)",
+      "severity": "medium",
+      "detail": "dlopen, dlsym",
+      "evidence": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "id": "STRIPPED",
+      "title": "Symbol table stripped",
+      "severity": "info",
+      "detail": "No .symtab: function names are not available for analysis.",
+      "evidence": []
+    }
+  ],
+  "risk": {
+    "score": 6,
+    "level": "low"
+  },
+  "verdict": "ARM DYN armeabi-v7a (soft-float) | no critical indicators",
+  "elapsed_ms": 38
+}
